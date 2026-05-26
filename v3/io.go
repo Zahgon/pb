@@ -11,20 +11,10 @@ type Reader struct {
 }
 
 // Read reads bytes from wrapped reader and add amount of bytes to progress bar
-func (r *Reader) Read(p []byte) (n int, err error) {
-	n, err = r.Reader.Read(p)
-	r.bar.Add(n)
-	return
-}
+func (r *Reader) Read(p []byte) (n int, err error) { _ = "STUB: not implemented"; return 0, nil }
 
 // Close the wrapped reader when it implements io.Closer
-func (r *Reader) Close() (err error) {
-	r.bar.Finish()
-	if closer, ok := r.Reader.(io.Closer); ok {
-		return closer.Close()
-	}
-	return
-}
+func (r *Reader) Close() (err error) { _ = "STUB: not implemented"; return nil }
 
 // Writer it's a wrapper for given writer, but with progress handle
 type Writer struct {
@@ -33,17 +23,7 @@ type Writer struct {
 }
 
 // Write writes bytes to wrapped writer and add amount of bytes to progress bar
-func (r *Writer) Write(p []byte) (n int, err error) {
-	n, err = r.Writer.Write(p)
-	r.bar.Add(n)
-	return
-}
+func (r *Writer) Write(p []byte) (n int, err error) { _ = "STUB: not implemented"; return 0, nil }
 
 // Close the wrapped reader when it implements io.Closer
-func (r *Writer) Close() (err error) {
-	r.bar.Finish()
-	if closer, ok := r.Writer.(io.Closer); ok {
-		return closer.Close()
-	}
-	return
-}
+func (r *Writer) Close() (err error) { _ = "STUB: not implemented"; return nil }

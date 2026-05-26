@@ -1,3 +1,4 @@
+//go:build linux || darwin || freebsd || netbsd || openbsd || solaris || dragonfly || windows || plan9 || aix || zos
 // +build linux darwin freebsd netbsd openbsd solaris dragonfly windows plan9 aix zos
 
 package pb
@@ -11,21 +12,13 @@ import (
 // Create and start new pool with given bars
 // You need call pool.Stop() after work
 func StartPool(pbs ...*ProgressBar) (pool *Pool, err error) {
-	pool = new(Pool)
-	if err = pool.Start(); err != nil {
-		return
-	}
-	pool.Add(pbs...)
-	return
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // NewPool initialises a pool with progress bars, but
 // doesn't start it. You need to call Start manually
-func NewPool(pbs ...*ProgressBar) (pool *Pool) {
-	pool = new(Pool)
-	pool.Add(pbs...)
-	return
-}
+func NewPool(pbs ...*ProgressBar) (pool *Pool) { _ = "STUB: not implemented"; return nil }
 
 type Pool struct {
 	Output        io.Writer
@@ -39,65 +32,13 @@ type Pool struct {
 }
 
 // Add progress bars.
-func (p *Pool) Add(pbs ...*ProgressBar) {
-	p.m.Lock()
-	defer p.m.Unlock()
-	for _, bar := range pbs {
-		bar.ManualUpdate = true
-		bar.NotPrint = true
-		bar.Start()
-		p.bars = append(p.bars, bar)
-	}
-}
+func (p *Pool) Add(pbs ...*ProgressBar) { _ = "STUB: not implemented"; return }
 
-func (p *Pool) Start() (err error) {
-	p.RefreshRate = DefaultRefreshRate
-	p.shutdownCh, err = lockEcho()
-	if err != nil {
-		return
-	}
-	p.workerCh = make(chan struct{})
-	go p.writer()
-	return
-}
+func (p *Pool) Start() (err error) { _ = "STUB: not implemented"; return nil }
 
-func (p *Pool) writer() {
-	var first = true
-	defer func() {
-		if !first {
-			p.print(false)
-		} else {
-			p.print(true)
-			p.print(false)
-		}
-		close(p.workerCh)
-	}()
-
-	for {
-		select {
-		case <-time.After(p.RefreshRate):
-			if p.print(first) {
-				p.print(false)
-				return
-			}
-			first = false
-		case <-p.shutdownCh:
-			return
-		}
-	}
-}
+func (p *Pool) writer() { _ = "STUB: not implemented"; return }
 
 // Stop Restore terminal state and close pool
-func (p *Pool) Stop() error {
-	p.finishOnce.Do(func() {
-		if p.shutdownCh != nil {
-			close(p.shutdownCh)
-		}
-	})
+func (p *Pool) Stop() error { _ = "STUB: not implemented"; return nil }
 
-	// Wait for the worker to complete
-	<-p.workerCh
-
-
-	return unlockEcho()
-}
+// Wait for the worker to complete

@@ -1,3 +1,4 @@
+//go:build (linux || solaris || aix || zos) && !appengine
 // +build linux solaris aix zos
 // +build !appengine
 

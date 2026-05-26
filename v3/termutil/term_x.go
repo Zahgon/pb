@@ -5,10 +5,8 @@
 package termutil
 
 import (
-	"fmt"
 	"os"
 	"syscall"
-	"unsafe"
 )
 
 var (
@@ -36,46 +34,11 @@ func init() {
 }
 
 // TerminalWidth returns width of the terminal.
-func TerminalWidth() (int, error) {
-	_, c, err := TerminalSize()
-	return c, err
-}
+func TerminalWidth() (int, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // TerminalSize returns size of the terminal.
-func TerminalSize() (rows, cols int, err error) {
-	w := new(window)
-	res, _, err := syscall.Syscall(sysIoctl,
-		tty.Fd(),
-		uintptr(syscall.TIOCGWINSZ),
-		uintptr(unsafe.Pointer(w)),
-	)
-	if int(res) == -1 {
-		return 0, 0, err
-	}
-	return int(w.Row), int(w.Col), nil
-}
+func TerminalSize() (rows, cols int, err error) { _ = "STUB: not implemented"; return 0, 0, nil }
 
-func lockEcho() error {
-	fd := tty.Fd()
+func lockEcho() error { _ = "STUB: not implemented"; return nil }
 
-	if _, _, err := syscall.Syscall(sysIoctl, fd, ioctlReadTermios, uintptr(unsafe.Pointer(&oldState))); err != 0 {
-		return fmt.Errorf("error when puts the terminal connected to the given file descriptor: %w", err)
-	}
-
-	newState := oldState
-	newState.Lflag &^= syscall.ECHO
-	newState.Lflag |= syscall.ICANON | syscall.ISIG
-	newState.Iflag |= syscall.ICRNL
-	if _, _, e := syscall.Syscall(sysIoctl, fd, ioctlWriteTermios, uintptr(unsafe.Pointer(&newState))); e != 0 {
-		return fmt.Errorf("error update terminal settings: %w", e)
-	}
-	return nil
-}
-
-func unlockEcho() error {
-	fd := tty.Fd()
-	if _, _, err := syscall.Syscall(sysIoctl, fd, ioctlWriteTermios, uintptr(unsafe.Pointer(&oldState))); err != 0 {
-		return fmt.Errorf("error restores the terminal connected to the given file descriptor: %w", err)
-	}
-	return nil
-}
+func unlockEcho() error { _ = "STUB: not implemented"; return nil }

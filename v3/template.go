@@ -1,7 +1,6 @@
 package pb
 
 import (
-	"math/rand"
 	"sync"
 	"text/template"
 
@@ -12,19 +11,16 @@ import (
 type ProgressBarTemplate string
 
 // New creates new bar from template
-func (pbt ProgressBarTemplate) New(total int) *ProgressBar {
-	return New(total).SetTemplate(pbt)
-}
+func (pbt ProgressBarTemplate) New(total int) *ProgressBar { _ = "STUB: not implemented"; return nil }
 
 // Start64 create and start new bar with given int64 total value
 func (pbt ProgressBarTemplate) Start64(total int64) *ProgressBar {
-	return New64(total).SetTemplate(pbt).Start()
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Start create and start new bar with given int total value
-func (pbt ProgressBarTemplate) Start(total int) *ProgressBar {
-	return pbt.Start64(int64(total))
-}
+func (pbt ProgressBarTemplate) Start(total int) *ProgressBar { _ = "STUB: not implemented"; return nil }
 
 var templateCacheMu sync.Mutex
 var templateCache = make(map[string]*template.Template)
@@ -45,45 +41,14 @@ var defaultTemplateFuncs = template.FuncMap{
 }
 
 func getTemplate(tmpl string) (t *template.Template, err error) {
-	templateCacheMu.Lock()
-	defer templateCacheMu.Unlock()
-	t = templateCache[tmpl]
-	if t != nil {
-		// found in cache
-		return
-	}
-	t = template.New("")
-	fillTemplateFuncs(t)
-	_, err = t.Parse(tmpl)
-	if err != nil {
-		t = nil
-		return
-	}
-	templateCache[tmpl] = t
-	return
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func fillTemplateFuncs(t *template.Template) {
-	t.Funcs(defaultTemplateFuncs)
-	emf := make(template.FuncMap)
-	elementsM.Lock()
-	for k, v := range elements {
-		element := v
-		emf[k] = func(state *State, args ...string) string { return element.ProgressElement(state, args...) }
-	}
-	elementsM.Unlock()
-	t.Funcs(emf)
-	return
-}
+// found in cache
 
-func rndcolor(s string) string {
-	c := rand.Intn(int(color.FgWhite-color.FgBlack)) + int(color.FgBlack)
-	return color.New(color.Attribute(c)).Sprint(s)
-}
+func fillTemplateFuncs(t *template.Template) { _ = "STUB: not implemented"; return }
 
-func rnd(args ...string) string {
-	if len(args) == 0 {
-		return ""
-	}
-	return args[rand.Intn(len(args))]
-}
+func rndcolor(s string) string { _ = "STUB: not implemented"; return "" }
+
+func rnd(args ...string) string { _ = "STUB: not implemented"; return "" }

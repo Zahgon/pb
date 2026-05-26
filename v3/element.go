@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"fmt"
 	"math"
-	"strings"
 	"sync"
 	"time"
 )
@@ -28,7 +27,8 @@ type ElementFunc func(state *State, args ...string) string
 
 // ProgressElement just call self func
 func (e ElementFunc) ProgressElement(state *State, args ...string) string {
-	return e(state, args...)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 var elementsM sync.Mutex
@@ -45,42 +45,18 @@ var elements = map[string]Element{
 }
 
 // RegisterElement give you a chance to use custom elements
-func RegisterElement(name string, el Element, adaptive bool) {
-	if adaptive {
-		el = adaptiveWrap(el)
-	}
-	elementsM.Lock()
-	elements[name] = el
-	elementsM.Unlock()
-}
+func RegisterElement(name string, el Element, adaptive bool) { _ = "STUB: not implemented"; return }
 
 type argsHelper []string
 
-func (args argsHelper) getOr(n int, value string) string {
-	if len(args) > n {
-		return args[n]
-	}
-	return value
-}
+func (args argsHelper) getOr(n int, value string) string { _ = "STUB: not implemented"; return "" }
 
 func (args argsHelper) getNotEmptyOr(n int, value string) (v string) {
-	if v = args.getOr(n, value); v == "" {
-		return value
-	}
-	return
+	_ = "STUB: not implemented"
+	return ""
 }
 
-func adaptiveWrap(el Element) Element {
-	return ElementFunc(func(state *State, args ...string) string {
-		state.recalc = append(state.recalc, ElementFunc(func(s *State, _ ...string) (result string) {
-			s.adaptive = true
-			result = el.ProgressElement(s, args...)
-			s.adaptive = false
-			return
-		}))
-		return adElPlaceholder
-	})
-}
+func adaptiveWrap(el Element) Element { _ = "STUB: not implemented"; return *new(Element) }
 
 // ElementPercent shows current percent of progress.
 // Optionally can take one or two string arguments.
@@ -127,40 +103,9 @@ type bar struct {
 	buf *bytes.Buffer
 }
 
-func (p *bar) write(state *State, eln, width int) int {
-	repeat := width / p.cc[eln]
-	remainder := width % p.cc[eln]
-	for i := 0; i < repeat; i++ {
-		p.buf.Write(p.eb[eln])
-	}
-	if remainder > 0 {
-		StripStringToBuffer(string(p.eb[eln]), remainder, p.buf)
-	}
-	return width
-}
+func (p *bar) write(state *State, eln, width int) int { _ = "STUB: not implemented"; return 0 }
 
-func getProgressObj(state *State, args ...string) (p *bar) {
-	var ok bool
-	if p, ok = state.Get(barObj).(*bar); !ok {
-		p = &bar{
-			buf: bytes.NewBuffer(nil),
-		}
-		state.Set(barObj, p)
-	}
-	argsH := argsHelper(args)
-	for i := range p.eb {
-		arg := argsH.getNotEmptyOr(i, defaultBarEls[i])
-		if string(p.eb[i]) != arg {
-			p.cc[i] = CellCount(arg)
-			p.eb[i] = []byte(arg)
-			if p.cc[i] == 0 {
-				p.cc[i] = 1
-				p.eb[i] = []byte(" ")
-			}
-		}
-	}
-	return
-}
+func getProgressObj(state *State, args ...string) (p *bar) { _ = "STUB: not implemented"; return nil }
 
 // ElementBar make progress bar view [-->__]
 // Optionally can take up to 5 string arguments. Defaults is "[", "-", ">", "_", "]"
@@ -232,47 +177,25 @@ var ElementBar ElementFunc = func(state *State, args ...string) string {
 	return p.buf.String()
 }
 
-func elapsedTime(state *State) string {
-	elapsed := state.Time().Sub(state.StartTime())
-	var precision time.Duration
-	var ok bool
-	if precision, ok = state.Get(TimeRound).(time.Duration); !ok {
-		// default behavior: round to nearest .1s when elapsed < 10s
-		//
-		// we compare with 9.95s as opposed to 10s to avoid an annoying
-		// interaction with the fixed precision display code below,
-		// where 9.9s would be rounded to 10s but printed as 10.0s, and
-		// then 10.0s would be rounded to 10s and printed as 10s
-		if elapsed < 9950*time.Millisecond {
-			precision = 100 * time.Millisecond
-		} else {
-			precision = time.Second
-		}
-	}
-	rounded := elapsed.Round(precision)
-	if precision < time.Second && rounded >= time.Second {
-		// special handling to ensure string is shown with the given
-		// precision, with trailing zeros after the decimal point if
-		// necessary
-		reference := (2*time.Second - time.Nanosecond).Truncate(precision).String()
-		// reference looks like "1.9[...]9s", telling us how many
-		// decimal digits we need
-		neededDecimals := len(reference) - 3
-		s := rounded.String()
-		dotIndex := strings.LastIndex(s, ".")
-		if dotIndex != -1 {
-			// s has the form "[stuff].[decimals]s"
-			decimals := len(s) - dotIndex - 2
-			extraZeros := neededDecimals - decimals
-			return fmt.Sprintf("%s%ss", s[:len(s)-1], strings.Repeat("0", extraZeros))
-		} else {
-			// s has the form "[stuff]s"
-			return fmt.Sprintf("%s.%ss", s[:len(s)-1], strings.Repeat("0", neededDecimals))
-		}
-	} else {
-		return rounded.String()
-	}
-}
+func elapsedTime(state *State) string { _ = "STUB: not implemented"; return "" }
+
+// default behavior: round to nearest .1s when elapsed < 10s
+//
+// we compare with 9.95s as opposed to 10s to avoid an annoying
+// interaction with the fixed precision display code below,
+// where 9.9s would be rounded to 10s but printed as 10.0s, and
+// then 10.0s would be rounded to 10s and printed as 10s
+
+// special handling to ensure string is shown with the given
+// precision, with trailing zeros after the decimal point if
+// necessary
+
+// reference looks like "1.9[...]9s", telling us how many
+// decimal digits we need
+
+// s has the form "[stuff].[decimals]s"
+
+// s has the form "[stuff]s"
 
 // ElementRemainingTime calculates remaining time based on speed (EWMA)
 // Optionally can take one or two string arguments.

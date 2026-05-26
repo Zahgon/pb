@@ -26,44 +26,13 @@ func init() {
 }
 
 // TerminalWidth returns width of the terminal.
-func TerminalWidth() (int, error) {
-	_, width, err := TerminalSize()
-	return width, err
-}
+func TerminalWidth() (int, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // TerminalSize returns size of the terminal.
-func TerminalSize() (int, int, error) {
-	w, err := unix.IoctlGetWinsize(int(tty.Fd()), syscall.TIOCGWINSZ)
-	if err != nil {
-		return 0, 0, err
-	}
-	return int(w.Row), int(w.Col), nil
-}
+func TerminalSize() (int, int, error) { _ = "STUB: not implemented"; return 0, 0, nil }
 
 var oldState unix.Termios
 
-func lockEcho() error {
-	fd := int(tty.Fd())
-	currentState, err := unix.IoctlGetTermios(fd, unix.TCGETS)
-	if err != nil {
-		return err
-	}
+func lockEcho() error { _ = "STUB: not implemented"; return nil }
 
-	oldState = *currentState
-	newState := oldState
-	newState.Lflag &^= syscall.ECHO
-	newState.Lflag |= syscall.ICANON | syscall.ISIG
-	newState.Iflag |= syscall.ICRNL
-	if err := unix.IoctlSetTermios(fd, unix.TCSETS, &newState); err != nil {
-		return err
-	}
-	return nil
-}
-
-func unlockEcho() (err error) {
-	fd := int(tty.Fd())
-	if err := unix.IoctlSetTermios(fd, unix.TCSETS, &oldState); err != nil {
-		return err
-	}
-	return
-}
+func unlockEcho() (err error) { _ = "STUB: not implemented"; return nil }

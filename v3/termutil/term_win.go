@@ -4,12 +4,8 @@
 package termutil
 
 import (
-	"fmt"
 	"os"
-	"os/exec"
-	"strconv"
 	"syscall"
-	"unsafe"
 )
 
 var (
@@ -78,78 +74,27 @@ type (
 )
 
 // TerminalWidth returns width of the terminal.
-func TerminalWidth() (width int, err error) {
-	if mingw {
-		return termWidthTPut()
-	}
-	return termWidthCmd()
-}
+func TerminalWidth() (width int, err error) { _ = "STUB: not implemented"; return 0, nil }
 
-func termWidthCmd() (width int, err error) {
-	var info consoleScreenBufferInfo
-	_, _, e := syscall.Syscall(procGetConsoleScreenBufferInfo.Addr(), 2, uintptr(syscall.Stdout), uintptr(unsafe.Pointer(&info)), 0)
-	if e != 0 {
-		return 0, error(e)
-	}
-	return int(info.dwSize.X) - 1, nil
-}
+func termWidthCmd() (width int, err error) { _ = "STUB: not implemented"; return 0, nil }
 
-func isMingw() bool {
-	return os.Getenv("MINGW_PREFIX") != "" || os.Getenv("MSYSTEM") == "MINGW64"
-}
+func isMingw() bool { _ = "STUB: not implemented"; return false }
 
 func termWidthTPut() (width int, err error) {
+	_ = "STUB: not implemented"
 	// TODO: maybe anybody knows a better way to get it on mintty...
-	var res []byte
-	cmd := exec.Command("tput", "cols")
-	cmd.Stdin = os.Stdin
-	if res, err = cmd.CombinedOutput(); err != nil {
-		return 0, fmt.Errorf("%s: %v", string(res), err)
-	}
-	if len(res) > 1 {
-		res = res[:len(res)-1]
-	}
-	return strconv.Atoi(string(res))
+	return 0, nil
 }
 
 func GetCursorPos() (pos coordinates, err error) {
-	var info consoleScreenBufferInfo
-	_, _, e := syscall.Syscall(procGetConsoleScreenBufferInfo.Addr(), 2, uintptr(syscall.Stdout), uintptr(unsafe.Pointer(&info)), 0)
-	if e != 0 {
-		return info.dwCursorPosition, error(e)
-	}
-	return info.dwCursorPosition, nil
+	_ = "STUB: not implemented"
+	return *new(coordinates), nil
 }
 
-func SetCursorPos(pos coordinates) error {
-	_, _, e := syscall.Syscall(setConsoleCursorPosition.Addr(), 2, uintptr(syscall.Stdout), uintptr(uint32(uint16(pos.Y))<<16|uint32(uint16(pos.X))), 0)
-	if e != 0 {
-		return error(e)
-	}
-	return nil
-}
+func SetCursorPos(pos coordinates) error { _ = "STUB: not implemented"; return nil }
 
 var oldState word
 
-func lockEcho() (err error) {
-	if _, _, e := syscall.Syscall(getConsoleMode.Addr(), 2, uintptr(syscall.Stdout), uintptr(unsafe.Pointer(&oldState)), 0); e != 0 {
-		err = fmt.Errorf("Can't get terminal settings: %v", e)
-		return
-	}
+func lockEcho() (err error) { _ = "STUB: not implemented"; return nil }
 
-	newState := oldState
-	const ENABLE_LINE_INPUT = 0x0002
-	newState = newState & (^ENABLE_LINE_INPUT)
-	if _, _, e := syscall.Syscall(setConsoleMode.Addr(), 2, uintptr(syscall.Stdout), uintptr(newState), 0); e != 0 {
-		err = fmt.Errorf("Can't set terminal settings: %v", e)
-		return
-	}
-	return
-}
-
-func unlockEcho() (err error) {
-	if _, _, e := syscall.Syscall(setConsoleMode.Addr(), 2, uintptr(syscall.Stdout), uintptr(oldState), 0); e != 0 {
-		err = fmt.Errorf("Can't set terminal settings")
-	}
-	return
-}
+func unlockEcho() (err error) { _ = "STUB: not implemented"; return nil }
